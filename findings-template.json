@@ -1,0 +1,76 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "fable-seo findings",
+  "description": "Machine-readable SEO audit output. Emit as seo-findings.json alongside SEO-AUDIT.md.",
+  "audit": {
+    "site": "https://example.com",
+    "auditedAt": "2026-07-30T08:00:00Z",
+    "auditor": "SEO Specialist (fable-seo)",
+    "method": "fable-seo full-site crawl + 8-pillar weighted scoring",
+    "dataSources": ["crawl-report.json", "PageSpeed Insights", "Google Search Console"]
+  },
+  "coverage": {
+    "discovered": 184,
+    "crawled": 150,
+    "indexablePages": 128,
+    "excluded": 34,
+    "cappedAtMax": false,
+    "renderingMode": "server-rendered"
+  },
+  "score": {
+    "siteScore": 56,
+    "grade": "D",
+    "verdict": "Poor — significant visibility loss",
+    "measuredWeight": 95,
+    "pillars": [
+      { "key": "indexability", "label": "Indexability and crawl health", "weight": 20, "score": 65, "weighted": 13.7, "status": "measured" },
+      { "key": "onpage", "label": "On-page optimisation", "weight": 20, "score": 48, "weighted": 10.1, "status": "measured" },
+      { "key": "technical", "label": "Technical health", "weight": 15, "score": 72, "weighted": 11.4, "status": "measured" },
+      { "key": "performance", "label": "Performance / Core Web Vitals", "weight": 15, "score": 55, "weighted": 8.7, "status": "estimated" },
+      { "key": "structuredData", "label": "Structured data and SERP presentation", "weight": 10, "score": 20, "weighted": 2.1, "status": "measured" },
+      { "key": "content", "label": "Content quality and intent match", "weight": 10, "score": 61, "weighted": 6.4, "status": "measured" },
+      { "key": "architecture", "label": "Internal linking and site architecture", "weight": 5, "score": 70, "weighted": 3.7, "status": "measured" },
+      { "key": "authority", "label": "Authority, local, and AI-search readiness", "weight": 5, "score": null, "weighted": null, "status": "not-measured" }
+    ]
+  },
+  "findings": [
+    {
+      "id": "F-01",
+      "title": "Service pages carry noindex from the staging configuration",
+      "pillar": "indexability",
+      "severity": "Critical",
+      "code": "noindex",
+      "pagesAffected": 12,
+      "urls": ["https://example.com/services/freight", "https://example.com/services/customs"],
+      "observed": "<meta name=\"robots\" content=\"noindex, nofollow\">",
+      "impact": "The 12 highest-value commercial pages cannot appear in search results at all.",
+      "fix": "Remove the noindex directive from the production template; request reindexing in Search Console.",
+      "actionPlanId": "S-001",
+      "verification": "Re-crawl: noindex count is 0 on /services/*; Search Console URL Inspection reports Indexable."
+    }
+  ],
+  "actionPlan": [
+    {
+      "id": "S-001",
+      "issue": "noindex on 12 service pages",
+      "severity": "Critical",
+      "effort": "S",
+      "expectedGain": 9,
+      "owner": "developer",
+      "stage": "quick-wins",
+      "fix": "Remove noindex from the production page template and resubmit the sitemap.",
+      "verification": "Re-crawl shows 0 pages with noindex; Search Console reports the URLs indexable."
+    }
+  ],
+  "projection": {
+    "current": 56,
+    "afterQuickWins": 68,
+    "afterStructural": 84,
+    "note": "Estimates assume the fixes are implemented as specified and nothing else regresses."
+  },
+  "limitations": [
+    "No Google Search Console access — impressions, clicks, positions, and index coverage not verified",
+    "No field Core Web Vitals data — performance scored from lab measurements and marked estimated",
+    "No backlink tool — off-page authority pillar excluded and weights renormalised"
+  ]
+}

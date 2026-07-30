@@ -1,0 +1,12 @@
+node_modules/
+crawl-report.json
+page-inventory.csv
+seo-findings.json
+SEO-AUDIT.md
+PAGE-INVENTORY.md
+SEO-ACTION-PLAN.md
+.DS_Store
+Thumbs.db
+*.log
+.env
+.env.*
