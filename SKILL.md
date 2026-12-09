@@ -74,7 +74,9 @@ Establish what you are auditing before you crawl anything.
    determines where fixes land and whether content is client-rendered.
 4. **Business context** — primary services, target market and language(s), priority
    conversion pages, and known competitors. Without this you cannot judge intent match.
-5. **Baseline data** — ask for Google Search Console and Analytics access if available. If
+5. **Baseline data** — ask for Google Search Console and Analytics access if available. When
+   Search Console is available, check standard Performance/Coverage **and** generative AI
+   performance (AI Overviews, AI Mode) plus Insights query groups where exposed. If
    unavailable, say so in the report; crawl-only audits cannot see impressions, clicks, or
    real ranking positions, and you must not invent them.
 
@@ -151,7 +153,8 @@ Follow `references/structured-data.md` and `references/ai-search-readiness.md`:
 
 - Validate existing JSON-LD (types, required properties, syntax); flag invalid or absent schema
 - Recommend schema by page type: Organization/LocalBusiness, WebSite, BreadcrumbList,
-  Service, Article, FAQPage, Product, Event
+  Service, Article, FAQPage (no Google FAQ rich result since May 2026 — still audit if present),
+  Product, Event
 - SERP presentation: title/description rewrite candidates, Open Graph and Twitter cards for
   social/link previews
 - AI/answer-engine readiness: extractable answers, clear headings, factual summaries, entity

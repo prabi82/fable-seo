@@ -31,6 +31,18 @@ The crawler flags under 150 words (High) and 150-300 (Medium). Apply judgement:
 Prefer consolidation over inflation. Five thin pages on one topic usually become one strong
 page plus 301s — that recovers link equity instead of splitting it.
 
+### Scaled and fan-out pages
+
+Google's generative AI systems can expand a query into related searches ("query fan-out").
+Creating many near-duplicate pages targeting every imaginable variant — primarily to manipulate
+rankings or AI citations — violates **scaled content abuse** in Google's spam policies and is
+unlikely to earn durable visibility in either classic results or AI Overviews.
+
+When you see large clusters of templated "long-tail" pages with little unique insight, treat them
+like thin content: consolidate, differentiate with real expertise, or remove.
+
+Source: [Optimizing for generative AI features](https://developers.google.com/search/docs/fundamentals/ai-optimization-guide).
+
 ## 3. Duplicate and near-duplicate content
 
 The crawler groups pages by content hash. Common causes:

@@ -111,6 +111,7 @@ Close the plan with how success will be judged, and over what period:
 | fable-seo score | Re-audit | Today's score | Monthly |
 | Indexed pages | Search Console | Today's count | Monthly |
 | Impressions / clicks | Search Console | 28-day average | Monthly |
+| Generative AI impressions / clicks | Search Console generative AI reports | 28-day average | Monthly |
 | Core Web Vitals pass rate | PSI / CrUX | Today's | Monthly |
 | Target query positions | Rank tracker or manual | Today's | Monthly |
 
