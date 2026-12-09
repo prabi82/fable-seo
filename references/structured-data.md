@@ -28,12 +28,26 @@ Use **JSON-LD** in the `<head>`. Microdata and RDFa still work but are harder to
 | Products | `Product` + `Offer` | name, image, description, sku, price, priceCurrency, availability |
 | Articles / news | `Article` or `NewsArticle` | headline, image, datePublished, dateModified, author |
 | Deep pages | `BreadcrumbList` | itemListElement with position, name, item |
-| FAQ sections | `FAQPage` | mainEntity with Question/acceptedAnswer |
+| FAQ sections | `FAQPage` | mainEntity with Question/acceptedAnswer — see note below |
 | Events | `Event` | name, startDate, location, offers |
 | Contact | `ContactPoint` | telephone, contactType, areaServed, availableLanguage |
 | Team/authors | `Person` | name, jobTitle, worksFor, sameAs |
 
 Only mark up what the page genuinely contains.
+
+### FAQPage and Google rich results
+
+Google **retired the FAQ rich result** in Search on **7 May 2026**. `FAQPage` markup no longer
+produces an expandable FAQ display in Google Search results.
+
+Still worth auditing when the page has a real FAQ section:
+
+- Invalid or hidden FAQ markup remains a guidelines violation.
+- Valid `FAQPage` can still help entity and answer clarity (including generative AI features
+  that cite page content) — but do **not** recommend FAQ schema primarily to "win" a Google
+  rich result that no longer exists.
+
+Source: [Google Search Central documentation updates (May 2026)](https://developers.google.com/search/updates).
 
 ## Entity consistency
 

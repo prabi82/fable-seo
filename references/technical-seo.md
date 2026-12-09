@@ -17,6 +17,24 @@ Fetch `/robots.txt` directly and read it line by line.
 - Are there rules for AI crawlers (`GPTBot`, `ClaudeBot`, `PerplexityBot`, `CCBot`)? Whether
   to allow them is a business decision — surface it, do not decide it silently.
 
+### Meta robots and AI surfacing (Google and Bing)
+
+For Google Search generative AI features, eligibility follows normal indexing, snippet, and
+Search Console **Search generative AI features** inclusion — not separate `llms.txt` files
+([AI optimization guide](https://developers.google.com/search/docs/fundamentals/ai-optimization-guide)).
+
+On **Bing and Copilot**, several meta directives change grounding/citation behaviour (not just
+snippet display):
+
+| Directive | Effect on Bing/Copilot (per Bing guidelines) |
+|-----------|-----------------------------------------------|
+| `NOARCHIVE` | Content not used in Copilot responses or grounding results |
+| `NOCACHE` | Copilot may use only URL, title, and snippet |
+| `DATA-NOSNIPPET` / `NOSNIPPET` | May reduce caption/citation quality |
+
+Flag accidental `NOARCHIVE` or `NOCACHE` on content the client wants cited in Copilot. This is
+separate from `Google-Extended` / training controls in `robots.txt`.
+
 ## 2. Indexability
 
 - `noindex` in meta robots or `X-Robots-Tag` on pages that should rank — always Critical.
