@@ -86,6 +86,51 @@ When the client grants Search Console access, prefer measured data over manual s
 - **Insights query groups:** Semantically grouped queries with impression share ranges for
   generative AI features — use for "which topics surface us in AI answers" when available.
 
+### Search Analytics API (automated / monthly tracking)
+
+From **9 December 2026**, the same generative AI metrics are available programmatically via
+`searchanalytics.query` on the Search Analytics API — useful for dashboards, scheduled
+reports, and month-over-month tracking without manual exports ([API announcement](https://developers.google.com/search/blog/2026/12/search-console-api-ai-platforms)).
+
+- **Parameter:** optional `scope` set to `generativeAi` (existing requests are unchanged
+  without it).
+- **Metrics:** clicks, impressions, and CTR for generative AI features (AI Overviews, AI
+  Mode in Search, generative AI in Discover), aligned with the Search and Discover generative
+  AI performance reports.
+- **Search types:** `web` (text-based Search), web multimodal, and `discover`.
+- **History:** from **18 May 2026** onward.
+- **Not included:** average position and query-level breakdowns — same limits as the UI
+  reports. Supported dimensions and filters match those reports (see Search Console Help for
+  generative AI reporting).
+- **Empty periods:** if there are no generative AI impressions for the requested range, the
+  response has no rows (same behaviour as Discover / Google News).
+
+Example request body (top pages, one month):
+
+```json
+{
+  "startDate": "2026-11-01",
+  "endDate": "2026-11-30",
+  "type": "web",
+  "scope": "generativeAi",
+  "dimensions": ["page"],
+  "rowLimit": 10
+}
+```
+
+Typical automated uses: pull by `page`, `country`, `device`, or `date` into an internal
+dashboard; compare regional or site-section performance; combine `scope: generativeAi` pulls
+with standard Performance API queries to contrast classic vs generative AI surfaces.
+
+**Platform properties (same API release):** verified Instagram, TikTok, X, and YouTube
+channels can appear as Search Console **platform properties**. Query them by passing the
+`siteUrl` from the Sites API (prefix `sc-creator-profile:`) into `searchanalytics.query`, like
+a URL-prefix property. In `sites.list` / `sites.get`, each platform entry may include
+`platformProperty` with `platform` (YouTube, Instagram, TikTok, or X) and account `handle` when
+available. Search, Discover, News, and generative AI (`scope: generativeAi`) performance are
+supported; historical data starts from verification. Bulk export to BigQuery is also supported
+for platform properties. Adding or deleting platform properties via API is not supported.
+
 Record the property, date range, and whether AI Mode data is folded into Performance totals
 (Google began counting AI Mode toward Performance report totals in 2026; see
 [documentation updates](https://developers.google.com/search/updates)).

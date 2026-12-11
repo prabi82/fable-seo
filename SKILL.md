@@ -76,9 +76,12 @@ Establish what you are auditing before you crawl anything.
    conversion pages, and known competitors. Without this you cannot judge intent match.
 5. **Baseline data** — ask for Google Search Console and Analytics access if available. When
    Search Console is available, check standard Performance/Coverage **and** generative AI
-   performance (AI Overviews, AI Mode) plus Insights query groups where exposed. If
-   unavailable, say so in the report; crawl-only audits cannot see impressions, clicks, or
-   real ranking positions, and you must not invent them.
+   performance (AI Overviews, AI Mode) plus Insights query groups where exposed. For recurring
+   or automated measurement, the Search Analytics API supports the same generative AI metrics
+   via `scope: generativeAi` on `searchanalytics.query` (see
+   `references/ai-search-readiness.md`). If unavailable, say so in the report; crawl-only
+   audits cannot see impressions, clicks, or real ranking positions, and you must not invent
+   them.
 
 Record all of this at the top of the report. If the origin is ambiguous, stop and ask.
 
@@ -237,7 +240,11 @@ plan, and what you could not measure. Optionally emit `seo-findings.json` from
 - **Respect the site.** Rate-limit the crawl, obey robots.txt, and never crawl a production
   site aggressively enough to affect it.
 - **Separate correlation from cause.** A traffic drop coinciding with a redesign is a
-  hypothesis to test, not a finding.
+  hypothesis to test, not a finding. When comparing traffic or ranking periods, annotate
+  confirmed Google **core update** rollout windows from the
+  [Search Status Dashboard](https://status.search.google.com/) before blaming site changes;
+  follow [core update guidance](https://developers.google.com/search/updates/core-updates) and
+  only cite dates you verified on the dashboard.
 
 ## Deliverables
 
