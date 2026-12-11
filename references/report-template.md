@@ -129,7 +129,10 @@ State plainly. This section protects the audit's credibility.
 - **Every finding names URLs.** No exceptions.
 - **Quote the evidence.** The directive, header, or markup as observed — not a paraphrase.
 - **Separate observed from inferred.** "12 pages carry `noindex`" is observed. "This is why
-  traffic fell in March" is a hypothesis; label it as one.
+  traffic fell in March" is a hypothesis; label it as one. If you compare traffic periods,
+  note any overlapping [Google core update](https://developers.google.com/search/updates/core-updates)
+  rollout from the [Search Status Dashboard](https://status.search.google.com/) using only
+  dates verified there.
 - **No invented numbers.** If you did not measure traffic, rankings, or backlinks, they belong
   only in the limitations section.
 - **Show the arithmetic.** The scorecard table must let the reader recompute the total.
