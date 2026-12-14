@@ -241,9 +241,10 @@ plan, and what you could not measure. Optionally emit `seo-findings.json` from
   site aggressively enough to affect it.
 - **Separate correlation from cause.** A traffic drop coinciding with a redesign is a
   hypothesis to test, not a finding. When comparing traffic or ranking periods, annotate
-  confirmed Google **core update** rollout windows from the
+  confirmed Google **core** and **spam** update rollout windows from the
   [Search Status Dashboard](https://status.search.google.com/) before blaming site changes;
-  follow [core update guidance](https://developers.google.com/search/updates/core-updates) and
+  follow [core update](https://developers.google.com/search/updates/core-updates) and
+  [spam update](https://developers.google.com/search/docs/ranking/spam-updates) guidance and
   only cite dates you verified on the dashboard.
 
 ## Deliverables

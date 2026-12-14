@@ -15,6 +15,21 @@ Never present a lab score as field data. If the site has too little traffic for 
 common for new or small sites), say "no field data available" and score performance from lab
 measurements marked **estimated**.
 
+### CrUX caveats (SPAs and month-over-month comparisons)
+
+CrUX publishes **experimental** Core Web Vitals that include **soft navigations** (common on
+SPAs). They can look much better than classic full-page-load metrics for the same origin
+([CrUX release notes](https://developer.chrome.com/docs/crux/release-notes); experimental
+metrics in PSI/CrUX API as of late 2026). Official pass/fail grading still uses the standard
+metrics until Google completes the planned migration (currently targeted around **May 2027** per
+CrUX announcements). When auditing a heavy SPA, note both if tools expose them — do not claim
+field CWV pass/fail from soft-nav variants alone.
+
+Origin-level CrUX pass rates also move when the eligible population or measurement mix shifts,
+even if individual URLs did not change (e.g. November 2026 dataset, published early December
+2026, showed web-wide LCP gains without a single attributed cause). Compare your own URL- or
+template-level RUM/PSI field slices before crediting a deploy with a CrUX-only uplift.
+
 ## What to measure
 
 Run PageSpeed Insights or Lighthouse on the **top five templates**, not just the homepage:

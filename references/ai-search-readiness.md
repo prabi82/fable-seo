@@ -131,6 +131,12 @@ available. Search, Discover, News, and generative AI (`scope: generativeAi`) per
 supported; historical data starts from verification. Bulk export to BigQuery is also supported
 for platform properties. Adding or deleting platform properties via API is not supported.
 
+**Property groups:** when the client groups a website with related platform properties in Search
+Console, the **property group** overview can show combined Search and generative AI performance
+in one place ([December 2026 reporting expansion](https://developers.google.com/search/blog/2026/12/search-generative-ai-insights)).
+Mention it in Phase 0 when multiple verified properties exist; crawl-only audits still cannot
+see those totals without GSC access.
+
 Record the property, date range, and whether AI Mode data is folded into Performance totals
 (Google began counting AI Mode toward Performance report totals in 2026; see
 [documentation updates](https://developers.google.com/search/updates)).

@@ -78,7 +78,11 @@ separate from `Google-Extended` / training controls in `robots.txt`.
 - Contains **only** canonical, indexable, 200-status URLs. Sitemaps containing redirects,
   404s, or `noindex` URLs erode trust in the sitemap.
 - `<lastmod>` reflects genuine content changes, not the build timestamp of every page.
-- Under 50,000 URLs and 50MB per file; use a sitemap index above that.
+- Under 50,000 URLs and 50MB per file; use a sitemap index above that. **Nested sitemap
+  indexes are not supported** — the index must point only to URL sitemaps or other flat
+  structures Google documents ([sitemaps guidance](https://developers.google.com/search/docs/crawling-indexing/sitemaps/overview)).
+- HTML sitemaps are fine for users but **cannot be submitted** in Search Console; only XML
+  sitemaps count for discovery signals there.
 - Compare against the crawl: sitemap gaps slow discovery, orphans indicate an internal
   linking failure.
 
