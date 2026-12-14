@@ -111,9 +111,49 @@ Close the plan with how success will be judged, and over what period:
 | fable-seo score | Re-audit | Today's score | Monthly |
 | Indexed pages | Search Console | Today's count | Monthly |
 | Impressions / clicks | Search Console | 28-day average | Monthly |
-| Generative AI impressions / clicks | Search Console generative AI reports | 28-day average | Monthly |
+| Generative AI impressions / clicks / CTR | Search Console generative AI reports **or** Search Analytics API (`scope: generativeAi` on `searchanalytics.query`; dims such as page, country, device, date; history from 18 May 2026; no query or position breakdown) | 28-day average | Monthly |
 | Core Web Vitals pass rate | PSI / CrUX | Today's | Monthly |
 | Target query positions | Rank tracker or manual | Today's | Monthly |
+
+For **automated** generative AI tracking, prefer the API when the client has OAuth/service
+account access — same metrics as the UI, suitable for pipelines and alerts
+([API details](https://developers.google.com/search/blog/2026/12/search-console-api-ai-platforms)).
+Include platform properties in `sites.list` when the client also measures Instagram, TikTok, X,
+or YouTube as Search Console platform properties.
+
+### Traffic period comparisons and ranking updates
+
+When comparing Search Console or Analytics periods (before/after a deploy, content push, or
+re-audit), **check the [Google Search Status Dashboard](https://status.search.google.com/)**
+for confirmed **core** or **spam** update rollout windows that overlap either period.
+
+**Core updates** — Google’s
+[core update guidance](https://developers.google.com/search/updates/core-updates) applies:
+ranking shifts during an active rollout may reflect the update, not only on-site changes.
+
+**Spam updates** — Google’s
+[spam update guidance](https://developers.google.com/search/docs/ranking/spam-updates) applies:
+sites that lose visibility should review
+[spam policies](https://developers.google.com/search/docs/essentials/spam-policies); recoveries
+after fixes often take months. Link-spam updates are a special case (lost link benefits do not
+return after cleanup).
+
+For either update type:
+
+- Note any overlapping incident in the report or measurement appendix (incident title, status,
+  and only dates/times taken from the dashboard — do not guess rollout end dates if still in
+  progress).
+- Treat traffic or impression deltas across an overlapping rollout as **inconclusive for
+  attributing to a single site change** unless the timing and query mix support a narrower
+  hypothesis.
+- Example (verify on the dashboard before citing): the **December 2026 core update** was
+  [preannounced 24 November 2026](https://status.search.google.com/incidents/AXrqxXXdtSjj3672ux7X)
+  (focus: longer/complex questions and personalized results where enabled); scheduled for
+  December 2026 release — confirm current status on the dashboard before locking audit dates.
+- Example (verify on the dashboard before citing): the **December 2026 spam update**
+  [rolled out 8–9 December 2026](https://status.search.google.com/incidents/heo3hA3QQ3rnMjqxFW5z)
+  globally; rollout complete as of 9 December 2026 per the dashboard — treat sudden drops in
+  that window as a spam-policy review trigger, not only a technical regression.
 
 Be explicit about lag: technical fixes surface in weeks; content and authority work takes
 months. Never promise a position or a traffic figure.

@@ -106,7 +106,7 @@ Bring these in from other sources, or mark them not measured:
 | Signal | Source |
 |--------|--------|
 | Impressions, clicks, average position, actual queries | Google Search Console |
-| Generative AI impressions, clicks, CTR, query groups | Search Console generative AI performance + Insights |
+| Generative AI impressions, clicks, CTR (API: `scope: generativeAi`; no query/position); query groups | Search Console generative AI performance + Insights; [Search Analytics API](https://developers.google.com/search/blog/2026/12/search-console-api-ai-platforms) |
 | Indexed vs submitted counts, index coverage errors | Search Console |
 | Real user Core Web Vitals (field data) | CrUX / PageSpeed Insights / RUM |
 | Backlinks, referring domains, authority | Ahrefs / Semrush / Moz |
